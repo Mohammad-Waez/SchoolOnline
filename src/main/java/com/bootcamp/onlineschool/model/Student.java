@@ -1,6 +1,6 @@
 package com.bootcamp.onlineschool.model;
 
-import java.util.Objects;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -12,28 +12,22 @@ import java.util.Map;
  * - toString() method
  * - equals() and hashCode() methods
  */
-public class Student {
+public class Student extends User {
     private List<Course> enrolledCourses = new ArrayList<>();
-    private String studentId;
-    private String name;
-    private String email;
+
     private double gpa;
     private int age;
 
     // Constructor with required fields
     public Student(String studentId, String name, String email, int age) {
-        this.studentId = studentId;
-        this.name = name;
-        this.email = email;
+        super(studentId, name, email);
         this.gpa = 0.0;
         setAge(age);
     }
 
     // Constructor with all fields
     public Student(String studentId, String name, String email, double gpa, int age) {
-        this.studentId = studentId;
-        this.name = name;
-        this.email = email;
+        super(studentId, name, email);
         this.gpa = gpa;
         setAge(age);
     }
@@ -41,28 +35,18 @@ public class Student {
     // Getters and Setters
 
     public String getStudentId() {
-        return studentId;
+        return getId();
     }
 
     public void setStudentId(String studentId) {
-        this.studentId = studentId;
+        setId(studentId);
     }
 
-    public String getName() {
-        return name;
+    @Override
+    public String getRole() {
+        return "Student";
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
     public double getGpa() {
         return gpa;
@@ -88,30 +72,20 @@ public class Student {
         }
     }
 
-    // Validate email format
     public boolean isValidEmail() {
-        return email != null && email.contains("@") && email.contains(".")&&email.endsWith("@school.edu");
-    }
+        String email = getEmail();
 
+        return email != null
+                && email.contains("@")
+                && email.contains(".")
+                && email.endsWith("@school.edu");
+    }
     @Override
     public String toString() {
         return String.format(
                 "Student{id='%s', name='%s', email='%s', gpa=%.2f, age=%d, enrolledCourses=%s}",
-                studentId, name, email, gpa, age, enrolledCourses
+                getId(), getName(), getEmail(), gpa, age, enrolledCourses
         );
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Student student = (Student) o;
-        return Objects.equals(studentId, student.studentId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(studentId);
     }
 
 
