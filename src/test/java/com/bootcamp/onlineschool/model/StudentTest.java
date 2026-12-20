@@ -155,4 +155,65 @@ public class StudentTest {
 
 
 
+    @Test
+    @DisplayName("Should enroll student in a course")
+    public void testEnrollInCourse() {
+        Course course = new Course("CS101", "Java", 3);
+
+        student.enrollInCourse(course);
+
+        assertEquals(1, student.getEnrolledCourses().size());
+        assertEquals(course, student.getEnrolledCourses().get(0));
+    }
+
+    @Test
+    @DisplayName("Should drop an enrolled course")
+    public void testDropCourse() {
+        Course course1 = new Course("CS101", "Java", 3);
+        Course course2 = new Course("CS102", "Database", 4);
+
+        student.enrollInCourse(course1);
+        student.enrollInCourse(course2);
+
+        student.dropCourse("CS101");
+
+        assertEquals(1, student.getEnrolledCourses().size());
+        assertEquals("CS102",
+                student.getEnrolledCourses().get(0).getCourseId());
+    }
+
+    @Test
+    @DisplayName("Should calculate total credits correctly")
+    public void testGetTotalCredits() {
+        student.enrollInCourse(new Course("CS101", "Java", 3));
+        student.enrollInCourse(new Course("CS102", "Database", 4));
+        student.enrollInCourse(new Course("CS103", "Math", 2));
+
+        assertEquals(9, student.getTotalCredits());
+    }
+
+    @Test
+    @DisplayName("Should prevent duplicate course enrollment")
+    public void testDuplicateEnrollment() {
+        Course course1 = new Course("CS101", "Java", 3);
+        Course course2 = new Course("CS101", "Advanced Java", 4);
+
+        student.enrollInCourse(course1);
+        student.enrollInCourse(course2);
+
+        assertEquals(1, student.getEnrolledCourses().size());
+        assertEquals(3, student.getTotalCredits());
+    }
+
+    @Test
+    @DisplayName("Should handle dropping a non-existent course")
+    public void testDropNonExistentCourse() {
+        student.enrollInCourse(new Course("CS101", "Java", 3));
+
+        student.dropCourse("CS999");
+
+        assertEquals(1, student.getEnrolledCourses().size());
+        assertEquals(3, student.getTotalCredits());
+    }
+
     }

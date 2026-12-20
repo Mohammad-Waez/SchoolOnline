@@ -1,7 +1,8 @@
 package com.bootcamp.onlineschool.model;
 
 import java.util.Objects;
-
+import java.util.ArrayList;
+import java.util.List;
 /**
  * Student class demonstrating:
  * - Encapsulation (private fields, public getters/setters)
@@ -11,7 +12,7 @@ import java.util.Objects;
  * - equals() and hashCode() methods
  */
 public class Student {
-
+    private List<Course> enrolledCourses = new ArrayList<>();
     private String studentId;
     private String name;
     private String email;
@@ -94,8 +95,8 @@ public class Student {
     @Override
     public String toString() {
         return String.format(
-                "Student{id='%s', name='%s', email='%s', gpa=%.2f, age=%d}",
-                studentId, name, email, gpa, age
+                "Student{id='%s', name='%s', email='%s', gpa=%.2f, age=%d, enrolledCourses=%s}",
+                studentId, name, email, gpa, age, enrolledCourses
         );
     }
 
@@ -111,4 +112,32 @@ public class Student {
     public int hashCode() {
         return Objects.hash(studentId);
     }
+
+
+    public void enrollInCourse(Course course) {
+        if (course == null) {
+            throw new IllegalArgumentException("Course cannot be null");
+        }
+
+        if (!enrolledCourses.contains(course)) {
+            enrolledCourses.add(course);
+        }
+    }
+
+    public void dropCourse(String courseId) {
+        enrolledCourses.removeIf(
+                course -> course.getCourseId().equals(courseId)
+        );
+    }
+
+    public List<Course> getEnrolledCourses() {
+        return new ArrayList<>(enrolledCourses);
+    }
+
+    public int getTotalCredits() {
+        return enrolledCourses.stream()
+                .mapToInt(Course::getCredits)
+                .sum();
+    }
+
 }
