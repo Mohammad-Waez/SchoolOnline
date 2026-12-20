@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+import java.util.Map;
 /**
  * JUnit tests for Student class
  * Demonstrates:
@@ -214,6 +214,73 @@ public class StudentTest {
 
         assertEquals(1, student.getEnrolledCourses().size());
         assertEquals(3, student.getTotalCredits());
+    }
+
+    @Test
+    @DisplayName("Should calculate perfect GPA")
+    public void testPerfectGpa() {
+        Map<Course, String> grades = Map.of(
+                new Course("CS101", "Java", 3), "A",
+                new Course("CS102", "Database", 4), "A"
+        );
+
+        student.calculateGpa(grades);
+
+        assertEquals(4.0, student.getGpa(), 0.0001);
+    }
+
+    @Test
+    @DisplayName("Should calculate GPA with mixed grades")
+    public void testMixedGradesCalculation() {
+        Map<Course, String> grades = Map.of(
+                new Course("CS101", "Java", 3), "A",
+                new Course("CS102", "Database", 4), "B",
+                new Course("CS103", "Math", 2), "C"
+        );
+
+        student.calculateGpa(grades);
+
+        assertEquals(28.0 / 9.0, student.getGpa(), 0.0001);
+    }
+
+    @Test
+    @DisplayName("Should reject invalid grades")
+    public void testInvalidGradeHandling() {
+        student.setGpa(2.5);
+
+        Map<Course, String> grades = Map.of(
+                new Course("CS101", "Java", 3), "X"
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> student.calculateGpa(grades)
+        );
+
+        assertEquals(2.5, student.getGpa());
+    }
+
+    @Test
+    @DisplayName("Should handle empty grade map")
+    public void testEmptyGradeMap() {
+        student.setGpa(3.5);
+
+        student.calculateGpa(Map.of());
+
+        assertEquals(0.0, student.getGpa());
+    }
+
+    @Test
+    @DisplayName("Should calculate weighted GPA with different credits")
+    public void testDifferentCourseCredits() {
+        Map<Course, String> grades = Map.of(
+                new Course("CS101", "Java", 3), "A",
+                new Course("CS102", "Database", 1), "F"
+        );
+
+        student.calculateGpa(grades);
+
+        assertEquals(3.0, student.getGpa(), 0.0001);
     }
 
     }

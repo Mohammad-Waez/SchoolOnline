@@ -3,6 +3,7 @@ package com.bootcamp.onlineschool.model;
 import java.util.Objects;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 /**
  * Student class demonstrating:
  * - Encapsulation (private fields, public getters/setters)
@@ -138,6 +139,66 @@ public class Student {
         return enrolledCourses.stream()
                 .mapToInt(Course::getCredits)
                 .sum();
+    }
+
+    public void calculateGpa(Map<Course, String> grades) {
+        if (grades == null) {
+            throw new IllegalArgumentException("Grades cannot be null");
+        }
+
+        if (grades.isEmpty()) {
+            setGpa(0.0);
+            return;
+        }
+
+        double totalPoints = 0.0;
+        int totalCredits = 0;
+
+        for (Map.Entry<Course, String> entry : grades.entrySet()) {
+            Course course = entry.getKey();
+            String grade = entry.getValue();
+
+            if (course == null) {
+                throw new IllegalArgumentException("Course cannot be null");
+            }
+
+            if (grade == null) {
+                throw new IllegalArgumentException("Grade cannot be null");
+            }
+
+            double gradePoints;
+
+            switch (grade.trim().toUpperCase()) {
+                case "A":
+                    gradePoints = 4.0;
+                    break;
+                case "B":
+                    gradePoints = 3.0;
+                    break;
+                case "C":
+                    gradePoints = 2.0;
+                    break;
+                case "D":
+                    gradePoints = 1.0;
+                    break;
+                case "F":
+                    gradePoints = 0.0;
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid grade: " + grade);
+            }
+
+            int credits = course.getCredits();
+
+            if (credits <= 0) {
+                throw new IllegalArgumentException("Course credits must be positive");
+            }
+
+            totalPoints += gradePoints * credits;
+            totalCredits += credits;
+        }
+
+        setGpa(totalPoints / totalCredits);
     }
 
 }
