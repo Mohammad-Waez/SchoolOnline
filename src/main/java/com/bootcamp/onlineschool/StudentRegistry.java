@@ -100,7 +100,24 @@ public class StudentRegistry {
                 .sorted(Comparator.comparingDouble(Student::getGpa).reversed())
                 .collect(Collectors.toList());
     }
-    
+
+    /**
+     * Returns all students sorted using the provided comparator.
+     *
+     * @param comparator custom comparator used for sorting
+     * @return a new sorted list of students
+     * @throws IllegalArgumentException if comparator is null
+     */
+    public List<Student> getAllStudentsSorted(Comparator<Student> comparator) {
+        if (comparator == null) {
+            throw new IllegalArgumentException("Comparator cannot be null");
+        }
+
+        return students.stream()
+                .sorted(comparator)
+                .collect(Collectors.toList());
+    }
+
     /**
      * Get students with GPA above threshold
      */
