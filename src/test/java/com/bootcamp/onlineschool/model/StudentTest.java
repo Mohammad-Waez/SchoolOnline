@@ -33,14 +33,39 @@ public class StudentTest {
         assertEquals("john@school.edu", student.getEmail());
         assertEquals(0.0, student.getGpa());
     }
-    
+
     @Test
     @DisplayName("Should validate email format")
     public void testEmailValidation() {
+        // Valid emails
+        Student validStudent1 = new Student(
+                "STU002", "Student One", "student@school.edu", 20
+        );
+
+        Student validStudent2 = new Student(
+                "STU003", "Student Two", "john.doe@school.edu", 20
+        );
+
         assertTrue(student.isValidEmail());
-        
-        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email",20);
-        assertFalse(invalidStudent.isValidEmail());
+        assertTrue(validStudent1.isValidEmail());
+        assertTrue(validStudent2.isValidEmail());
+
+        // Invalid emails
+        Student invalidGmail = new Student(
+                "STU004", "Student Three", "student@gmail.com", 20
+        );
+
+        Student invalidDomain = new Student(
+                "STU005", "Student Four", "student@school.com", 20
+        );
+
+        Student invalidFormat = new Student(
+                "STU006", "Student Five", "invalid", 20
+        );
+
+        assertFalse(invalidGmail.isValidEmail());
+        assertFalse(invalidDomain.isValidEmail());
+        assertFalse(invalidFormat.isValidEmail());
     }
     
     @Test
