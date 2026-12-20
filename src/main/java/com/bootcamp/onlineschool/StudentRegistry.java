@@ -109,7 +109,48 @@ public class StudentRegistry {
                 .filter(s -> s.getGpa() >= threshold)
                 .collect(Collectors.toList());
     }
-    
+    /**
+     * Find students within a GPA range (inclusive).
+     *
+     * @param min minimum GPA
+     * @param max maximum GPA
+     * @return list of students within the specified range
+     */
+    public List<Student> findStudentsByGpaRange(double min, double max) {
+        if (min > max) {
+            return new ArrayList<>();
+        }
+
+        return students.stream()
+                .filter(s -> s.getGpa() >= min && s.getGpa() <= max)
+                .collect(Collectors.toList());
+    }
+    /**
+     * Find students by exact email domain (case-sensitive).
+     *
+     * @param domain email domain to search for
+     * @return list of students matching the domain
+     */
+    public List<Student> findStudentsByEmailDomain(String domain) {
+        if (domain == null || domain.isBlank()) {
+            return new ArrayList<>();
+        }
+
+        return students.stream()
+                .filter(s -> {
+                    String email = s.getEmail();
+
+                    if (email == null) {
+                        return false;
+                    }
+
+                    int atIndex = email.lastIndexOf('@');
+
+                    return atIndex >= 0
+                            && email.substring(atIndex + 1).equals(domain);
+                })
+                .collect(Collectors.toList());
+    }
     /**
      * Display all students
      */
